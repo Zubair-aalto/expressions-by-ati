@@ -45,7 +45,7 @@ $$('a[href^="#"]').forEach((a) =>
 /* ----------------------------------------------------------- gallery data */
 const order = ['couples', 'portraits', 'family', 'milestones', 'creative'];
 // interleave categories so "All" feels curated rather than grouped
-const byCat = Object.fromEntries(order.map((c) => [c, photos.filter((p) => p.cat === c)]));
+const byCat = Object.fromEntries(order.map((c) => [c, photos.filter((p) => p.cat === c).sort((a, b) => b.date.localeCompare(a.date))]));
 const curated = [];
 for (let i = 0; curated.length < photos.length; i++) order.forEach((c) => byCat[c][i] && curated.push(byCat[c][i]));
 
@@ -124,14 +124,16 @@ window.addEventListener('keydown', (e) => {
 
 /* ----------------------------------------------------------- selected stories */
 const STORIES = [
+  { id: 'family-dhroe6vjo4n-7', title: 'Golden Autumn', meta: 'Finland · Autumn', cap: 'Three hands, one path, and a carpet of golden leaves.' },
+  { id: 'family-dhrqr29jfb6-5', title: 'A Walk Through the Leaves', meta: 'Finland · Autumn', cap: 'A family wrapped up close beside the water, in the last warm light of the season.' },
   { id: 'couples-dd9p15jlth-3', title: 'A Little Sunshine', meta: 'Finland · Oct 2026', cap: 'A little sunshine, a lot of love. Sometimes the simplest moments — walking together, holding hands — make the most beautiful memories.' },
   { id: 'couples-dc7f9dejicf-6', title: 'A Sunflower Evening', meta: 'Helsinki · Sep 2026', cap: 'Just a look, a laugh, a quiet moment, and the connection in between.', wide: true },
   { id: 'creative-ddvsx4idkej-1', title: 'Forest Fairy, Fox Edition', meta: 'Uusimaa · Sep 2026', cap: 'A little playful, a little magical, and perfectly at home in the woods.' },
   { id: 'portraits-ddg8atfdejz-1', title: 'Framed by Flowers', meta: 'Espoo · Sep 2026', cap: 'Surrounded by sunshine — a soft summer portrait session among the sunflowers in Espoo.' },
-  { id: 'family-ddswiigdgtl-1', title: 'Autumn Through Little Eyes', meta: 'Helsinki · Sep 2026', cap: 'Tiny smiles, curious moments, and all the warm colours of the season.' },
+  { id: 'family-ddswiigdgtl-1', title: 'Autumn Through Little Eyes', meta: 'Helsinki region · Sep 2026', cap: 'Tiny smiles, curious moments, and all the warm colours of the season.' },
   { id: 'couples-dc7f9dejicf-8', title: 'The Connection', meta: 'Helsinki · Sep 2026', cap: 'A beautiful evening to capture, and an even more beautiful story to remember.', wide: true },
-  { id: 'milestones-dckhbl9dknk-1', title: 'Almost One', meta: 'Studio · Aug 2026', cap: 'Because they grow up — but the memories we capture don’t.' },
-  { id: 'family-dcvgt4rde6k-2', title: 'Springtime Magic', meta: 'Helsinki · Aug 2026', cap: 'Little eyes full of wonder, surrounded by springtime magic.' },
+  { id: 'milestones-dckhbl9dknk-1', title: 'Almost One', meta: 'Finland · Aug 2026', cap: 'Because they grow up — but the memories we capture don’t.' },
+  { id: 'family-dcvgt4rde6k-2', title: 'Springtime Magic', meta: 'Finland · Aug 2026', cap: 'Little eyes full of wonder, surrounded by springtime magic.' },
 ];
 $('.work__track').innerHTML = STORIES.map(
   (s, i) => `<article class="story${s.wide ? ' story--wide' : ''}" data-cursor="View" data-id="${s.id}">
@@ -153,8 +155,8 @@ $$('.story').forEach((s) =>
 const HERO_IDS = [
   'couples-dd9p15jlth-3', 'creative-ddvsx4idkej-1', 'family-ddsld4tjffq-1', 'portraits-ddg8atfdejz-10',
   'couples-dc7f9dejicf-1', 'family-dcvgt4rde6k-2', 'milestones-dckhbl9dknk-1', 'portraits-ddxldjwdpwu-1',
-  'couples-dd9p15jlth-6', 'family-ddswiigdgtl-1', 'portraits-ddg8atfdejz-5', 'creative-ddvsx4idkej-3',
-  'couples-dc7f9dejicf-4', 'family-ddsld4tjffq-3', 'portraits-ddxldjwdpwu-5', 'couples-dd9p15jlth-9',
+  'family-dhrqr29jfb6-5', 'family-ddswiigdgtl-1', 'portraits-ddg8atfdejz-5', 'creative-ddvsx4idkej-3',
+  'couples-dc7f9dejicf-4', 'family-dhroe6vjo4n-2', 'portraits-ddxldjwdpwu-5', 'couples-dd9p15jlth-9',
 ];
 const heroPhotos = HERO_IDS.map((id) => ({ id, src: img(id, 'sm') }));
 let progress = 0;

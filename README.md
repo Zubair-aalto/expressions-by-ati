@@ -39,5 +39,5 @@ Also in `src/config.js`: working days, time slots, call length, notice period an
 
 ## Updating photos
 
-Drop new originals into `source-photos/`, add the post code to the `SERIES` map in
+Drop new originals into `source-photos/` (white borders are trimmed automatically), add the post code to the `SERIES` map in
 `scripts/optimize-images.mjs`, and run `npm run images`.
